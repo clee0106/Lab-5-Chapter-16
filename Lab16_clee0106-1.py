@@ -19,17 +19,33 @@ with open("OHUR.csv") as file:
     reader = csv.reader(file)
     header_row = next(reader)
 
-    # Display the column names and their indexes.
+    # Identify the column names and their indexes.
+    columns = {}
     for index, column_header in enumerate(header_row):
-        print(index, column_header)
+        columns[column_header] = index
 
     # Convert and store the data.
     for row in reader:
         try:
-            date = datetime.strptime(row[0], "%Y-%m-%d")
-            rate = float(row[1])
+            date = datetime.strptime(row[columns["DATE"]], "%Y-%m-%d")
+            rate = float(row[columns["OHUR"]])
         except (ValueError, IndexError):
             continue
         else:
             dates.append(date)
             unemployment_rates.append(rate)
+
+# Create the unemployment line graph.
+plt.figure(figsize=(12, 6))
+plt.plot(dates, unemployment_rates, color="blue")
+
+# Format the graph.
+plt.title("Ohio Unemployment (by Month): 1976 - 2022")
+plt.xlabel("Date")
+plt.ylabel("Unemp Rate (%)")
+plt.grid(True, alpha=0.3)
+plt.tight_layout()
+
+# Save and display the graph.
+plt.savefig("ohio_unemployment.png", dpi=300)
+plt.show()
