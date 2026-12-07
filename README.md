@@ -20,3 +20,7 @@ This program reads Ohio unemployment data from a CSV file and creates a line gra
 
 ## Data Source
 FRED Economic Data: https://fred.stlouisfed.org/
+
+## Generated Graph
+
+![Ohio Unemployment Graph](ohio_unemployment.png)
